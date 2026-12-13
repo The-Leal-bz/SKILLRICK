@@ -114,9 +114,9 @@ export function drawCharacterRig(ctx, spec, state, t) {
     const c = Math.cos(stridePhase);
     const stride = 86;
     const lift = 42;
-    footLX = cx - 22 - s * stride;
+    footLX = cx - 22 + dir * s * stride;
     footLY = FOOT_BASE_Y - Math.max(0, c) * lift;
-    footRX = cx + 22 + s * stride;
+    footRX = cx + 22 - dir * s * stride;
     footRY = FOOT_BASE_Y - Math.max(0, -c) * lift;
     hipY = FOOT_BASE_Y - 284 - Math.abs(s) * 14;
     torsoTilt = dir * 0.08;
@@ -168,7 +168,7 @@ export function drawCharacterRig(ctx, spec, state, t) {
   let elbowBendR = facing === 'front' ? -1 : dir;
 
   if (action === 'walk') {
-    const sw = Math.sin(stridePhase) * 86;
+    const sw = -dir * Math.sin(stridePhase) * 86;
     handLX = shLX + sw;
     handLY = shY + 195 - Math.abs(sw) * 0.18;
     handRX = shRX - sw;
