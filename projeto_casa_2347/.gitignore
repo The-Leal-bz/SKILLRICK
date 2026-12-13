@@ -1,0 +1,7 @@
+node_modules/
+.hyperframes/
+out/chunks/
+out/raw_render.mp4
+out/render_all.log
+out/audio_mix_filter.txt
+assets/bgm.wav
